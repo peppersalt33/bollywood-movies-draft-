@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bollywood Movie Draft — Star Auction</title>
+<style>
+:root{--bg:#100d18;--panel:#1b1726;--panel2:#241e32;--gold:#f4c66a;--pink:#ef7c9b;--mint:#7ed6b1;--muted:#aaa2b7;--line:#393147}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#493047 0,#171321 45%,#100d18 100%);color:#f8f3fb;font:15px/1.45 Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}
+header{padding:28px 20px 18px;text-align:center;border-bottom:1px solid #ffffff14}
+.kicker{letter-spacing:.22em;color:var(--gold);font-size:11px;font-weight:800}.brand{font-family:Georgia,serif;font-size:clamp(34px,6vw,58px);line-height:1.05;margin:8px 0}.brand span{color:var(--gold);font-style:italic}.sub{color:var(--muted);margin:8px auto;max-width:650px}
+.wrap{max-width:1180px;margin:24px auto;padding:0 16px 50px}.panel{background:linear-gradient(145deg,#211b2d,#191522);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 35px #0003}
+.setup{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;align-items:end}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field select{width:100%;background:#120f1b;color:white;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}
+button{border:0;border-radius:10px;padding:11px 15px;background:var(--gold);color:#21172a;font-weight:800;cursor:pointer;font:inherit;font-weight:800}button:hover{filter:brightness(1.08)}button:disabled{opacity:.35;cursor:not-allowed}.secondary{background:#332a43;color:#f7efff;border:1px solid #51445f}.danger{background:#4a2735;color:#ffdbe5}.small{padding:7px 10px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat{background:#171321;border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center}.stat b{display:block;font-size:23px;color:var(--gold)}.stat small{color:var(--muted)}
+.players{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.player{background:#171321;border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}.player.active{border-color:var(--gold);box-shadow:0 0 0 1px #f4c66a55}.player h3{margin:0 0 5px;font-size:15px}.money{font-size:22px;color:var(--mint);font-weight:800}.player small{color:var(--muted)}.dots{display:flex;gap:5px;margin-top:9px}.dot{height:7px;flex:1;border-radius:9px;background:#393147}.dot.filled{background:var(--gold)}
+.gamegrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:14px}.sectionhead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}.sectionhead h2{margin:0;font:22px Georgia,serif}.pill{font-size:11px;border:1px solid #5b4c67;border-radius:30px;padding:5px 9px;color:var(--gold)}
+.movie{display:grid;grid-template-columns:116px 1fr;gap:16px;align-items:stretch}.poster{min-height:170px;border-radius:12px;background:linear-gradient(145deg,#6a334a,#302344 55%,#171321);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font: bold 17px Georgia,serif;color:#fff4df;border:1px solid #ffffff22;position:relative;overflow:hidden}.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 45%,#ffffff12)}.movie h3{font:27px Georgia,serif;margin:0 0 4px}.meta{color:var(--muted);font-size:13px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tag{background:#30283d;color:#d8cde2;padding:4px 8px;border-radius:20px;font-size:11px}.bidline{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:16px}.bid{font-size:25px;color:var(--gold);font-weight:900}.bidlabel{color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.side h3{margin:0 0 10px;font:20px Georgia,serif}.log{height:180px;overflow:auto;color:var(--muted);font-size:12px}.log div{padding:7px 0;border-bottom:1px solid #ffffff0c}.notice{color:var(--gold);font-size:13px;min-height:22px;margin-top:10px}.hidden{display:none!important}
+.results{margin-top:18px}.scoretable{width:100%;border-collapse:collapse;margin-top:10px}.scoretable th,.scoretable td{padding:10px;border-bottom:1px solid var(--line);text-align:left}.scoretable th{color:var(--muted);font-size:12px}.winner{background:linear-gradient(120deg,#3c2b29,#241d2d);border:1px solid #a98243;border-radius:14px;padding:18px;text-align:center;margin:14px 0}.winner .crown{font-size:30px}.winner strong{display:block;font:30px Georgia,serif;color:var(--gold)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.draftcard{background:#171321;border:1px solid var(--line);padding:12px;border-radius:12px}.draftcard h4{margin:0 0 7px}.draftcard li{font-size:12px;color:#d6cddd;margin:5px 0}.foot{color:#837a90;font-size:11px;text-align:center;margin-top:22px}
+@media(max-width:760px){.setup{grid-template-columns:1fr}.gamegrid{grid-template-columns:1fr}.players{gap:7px}.player{padding:10px}.player h3{font-size:12px}.money{font-size:18px}.movie{grid-template-columns:90px 1fr}.poster{min-height:145px;font-size:14px}.movie h3{font-size:22px}.cards{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:9px}.stat b{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="kicker">THE ULTIMATE CINEMA AUCTION</div><div class="brand">BOLLYWOOD <span>DRAFT</span></div><p class="sub">Three players. Five films each. One collection crowned for its artistic merit.</p></header>
+<main class="wrap">
+<section id="setup" class="panel">
+ <div class="sectionhead"><h2>Set up your auction</h2><span class="pill">3 PLAYERS · ₹20 EACH · 5 FILMS</span></div>
+ <div class="setup">
+  <div class="field"><label>AUCTION COLLECTION</label><select id="category"><option value="all">All Bollywood movies</option><option value="actor">Actor filmographies</option><option value="classic">Bollywood classics</option><option value="mixed">Mixed — all three pools</option></select></div>
+  <div class="field"><label>PLAYER 1</label><input id="p0" value="Player 1" maxlength="18"></div>
+  <div class="field"><label>PLAYER 2</label><input id="p1" value="Player 2" maxlength="18"></div>
+  <div class="field"><label>PLAYER 3</label><input id="p2" value="Player 3" maxlength="18"></div>
+  <div class="field"><label>STARTING BUDGET</label><input value="₹20 (fixed)" disabled></div>
+  <div><button id="start" style="width:100%">Start the auction →</button></div>
+ </div>
+ <p class="meta">Pass the device between players. This is a local hot-seat game; online rooms and remote multiplayer are not enabled in this standalone version.</p>
+</section>
+<section id="game" class="hidden">
+ <div class="stats"><div class="stat"><b id="round">01 / 15</b><small>FILM ON THE BLOCK</small></div><div class="stat"><b id="sold">0 / 15</b><small>FILMS DRAFTED</small></div><div class="stat"><b id="remaining">15</b><small>FILMS IN POOL</small></div></div>
+ <div id="players" class="players"></div>
+ <div class="gamegrid">
+  <section class="panel">
+   <div class="sectionhead"><h2>Now up for auction</h2><span id="catpill" class="pill">ALL BOLLYWOOD</span></div>
+   <div id="movie"></div>
+   <div class="bidline"><span class="bidlabel">CURRENT HIGH BID</span><span class="bid" id="bid">₹0.5</span><span class="bidlabel" id="highbidder">— Opening bid</span></div>
+   <div class="actions">
+    <button id="raise">Bid + ₹0.5</button><button id="pass" class="secondary">Pass / Fold</button><button id="skip" class="danger">Skip this film</button>
+   </div>
+   <div id="notice" class="notice">Player 1 opens the bidding.</div>
+  </section>
+  <aside class="panel side"><h3>Auction floor</h3><div id="turn" class="meta"></div><div id="log" class="log"></div><div class="actions"><button id="next" class="secondary hidden">Next film →</button></div></aside>
+ </div>
+</section>
+<section id="results" class="panel results hidden">
+ <div class="sectionhead"><h2>The final verdict</h2><span class="pill">ARTISTIC MERIT · NOT BOX OFFICE</span></div>
+ <div id="winner"></div><div id="rankings"></div><div id="awards"></div>
+ <div class="actions"><button id="restart">Draft again</button><button id="share" class="secondary">Copy results</button></div>
+ <p class="meta">Scores are editorial game ratings for this draft, not objective facts or a substitute for critical debate. Each film contributes equally to its player's collection score.</p>
+</section>
+<div class="foot">BOLLYWOOD DRAFT · A FRIENDLY CINEMA DEBATE · NO BOX-OFFICE POINTS</div>
+</main>
+<script>
+const films=[
+["Sholay",1975,"Ramesh Sippy","Amitabh Bachchan, Dharmendra","classic",9.7,9.2,9.5,9.4,9.5,10],
+["Pyaasa",1957,"Guru Dutt","Guru Dutt, Waheeda Rehman","classic",10,9.6,9.8,9.9,9.1,9.6],
+["Mughal-e-Azam",1960,"K. Asif","Prithviraj Kapoor, Dilip Kumar, Madhubala","classic",9.8,9.5,9.8,9.2,10,9.7],
+["Guide",1965,"Vijay Anand","Dev Anand, Waheeda Rehman","classic",9.8,9.6,9.7,9.8,9.3,9.2],
+["Anand",1971,"Hrishikesh Mukherjee","Rajesh Khanna, Amitabh Bachchan","classic",9.6,9.8,9.3,9.7,9.2,9.5],
+["Deewaar",1975,"Yash Chopra","Amitabh Bachchan, Shashi Kapoor","actor",9.5,9.8,9.3,9.5,8.8,9.7],
+["Jaane Bhi Do Yaaro",1983,"Kundan Shah","Naseeruddin Shah, Ravi Baswani","classic",9.7,9.5,9.6,9.9,8.8,9.5],
+["Maine Pyar Kiya",1989,"Sooraj Barjatya","Salman Khan, Bhagyashree","actor",8.1,8.4,8.0,8.0,9.0,9.2],
+["Dilwale Dulhania Le Jayenge",1995,"Aditya Chopra","Shah Rukh Khan, Kajol","actor",8.8,9.2,8.8,8.7,9.3,10],
+["Satya",1998,"Ram Gopal Varma","J. D. Chakravarthy, Urmila Matondkar","classic",9.7,9.3,9.8,9.7,8.6,9.3],
+["Lagaan",2001,"Ashutosh Gowariker","Aamir Khan, Gracy Singh","actor",9.6,9.4,9.5,9.5,9.2,9.7],
+["Dil Chahta Hai",2001,"Farhan Akhtar","Aamir Khan, Saif Ali Khan, Akshaye Khanna","actor",9.1,9.3,9.2,9.3,9.2,9.4],
+["Black",2005,"Sanjay Leela Bhansali","Amitabh Bachchan, Rani Mukerji","actor",9.6,9.8,9.6,9.3,8.9,9.2],
+["Rang De Basanti",2006,"Rakeysh Omprakash Mehra","Aamir Khan, Siddharth","actor",9.3,9.2,9.1,9.2,9.5,9.7],
+["Omkara",2006,"Vishal Bhardwaj","Ajay Devgn, Saif Ali Khan","classic",9.5,9.4,9.5,9.7,9.0,9.2],
+["Taare Zameen Par",2007,"Aamir Khan, Amole Gupte","Darsheel Safary, Aamir Khan","actor",9.5,9.4,9.4,9.6,9.3,9.7],
+["A Wednesday!",2008,"Neeraj Pandey","Naseeruddin Shah, Anupam Kher","classic",9.2,9.4,9.2,9.4,8.4,9.3],
+["3 Idiots",2009,"Rajkumar Hirani","Aamir Khan, R. Madhavan, Sharman Joshi","actor",9.1,9.2,9.0,9.2,9.2,9.8],
+["Udaan",2010,"Vikramaditya Motwane","Rajat Barmecha, Ronit Roy","classic",9.7,9.3,9.7,9.8,8.6,9.1],
+["Zindagi Na Milegi Dobara",2011,"Zoya Akhtar","Hrithik Roshan, Farhan Akhtar, Abhay Deol","actor",8.9,9.1,9.0,9.0,9.3,9.2],
+["Gangs of Wasseypur",2012,"Anurag Kashyap","Manoj Bajpayee, Nawazuddin Siddiqui","classic",9.7,9.6,9.7,9.8,8.8,9.5],
+["The Lunchbox",2013,"Ritesh Batra","Irrfan Khan, Nimrat Kaur","classic",9.7,9.6,9.7,9.8,8.9,9.2],
+["Haider",2014,"Vishal Bhardwaj","Shahid Kapoor, Tabu","classic",9.5,9.5,9.6,9.8,9.1,9.0],
+["Masaan",2015,"Neeraj Ghaywan","Vicky Kaushal, Richa Chadda","classic",9.6,9.4,9.5,9.7,8.9,9.1],
+["Dangal",2016,"Nitesh Tiwari","Aamir Khan, Fatima Sana Shaikh","actor",9.2,9.5,9.1,9.2,8.9,9.6],
+["Andhadhun",2018,"Sriram Raghavan","Ayushmann Khurrana, Tabu","classic",9.6,9.5,9.7,9.8,8.7,9.3],
+["Gully Boy",2019,"Zoya Akhtar","Ranveer Singh, Alia Bhatt","actor",9.0,9.2,9.0,9.1,9.2,9.3],
+["Article 15",2019,"Anubhav Sinha","Ayushmann Khurrana","classic",9.1,9.2,9.0,9.2,8.4,9.0],
+["Sardar Udham",2021,"Shoojit Sircar","Vicky Kaushal","classic",9.7,9.6,9.7,9.8,9.0,9.2],
+["Laapataa Ladies",2024,"Kiran Rao","Nitanshi Goel, Pratibha Ranta","classic",9.2,9.1,9.3,9.4,8.8,9.0],
+["12th Fail",2023,"Vidhu Vinod Chopra","Vikrant Massey","classic",9.3,9.4,9.2,9.3,8.7,9.2],
+["Rockstar",2011,"Imtiaz Ali","Ranbir Kapoor, Nargis Fakhri","actor",9.1,9.4,9.0,9.1,9.8,9.1],
+["Barfi!",2012,"Anurag Basu","Ranbir Kapoor, Priyanka Chopra","actor",9.2,9.5,9.2,9.4,9.2,9.4],
+["Swades",2004,"Ashutosh Gowariker","Shah Rukh Khan, Gayatri Joshi","actor",9.5,9.4,9.4,9.5,9.1,9.5],
+["Chak De! India",2007,"Shimit Amin","Shah Rukh Khan","actor",9.1,9.3,9.1,9.2,8.9,9.6],
+["Maqbool",2003,"Vishal Bhardwaj","Irrfan Khan, Tabu","classic",9.6,9.5,9.7,9.8,8.9,9.0],
+["Piku",2015,"Shoojit Sircar","Amitabh Bachchan, Deepika Padukone","actor",9.1,9.4,9.1,9.3,8.9,9.2],
+["Queen",2013,"Vikas Bahl","Kangana Ranaut","actor",9.0,9.3,9.0,9.1,8.8,9.3],
+["Kahaani",2012,"Sujoy Ghosh","Vidya Balan","actor",9.2,9.4,9.3,9.5,8.5,9.2]
+].map((a,i)=>({id:i,title:a[0],year:a[1],director:a[2],cast:a[3],type:a[4],art:a[5],acting:a[6],direction:a[7],writing:a[8],craft:a[9],impact:a[10]}));
+let state={players:[],pool:[],current:null,turn:0,high:-1,bid:0,passed:new Set(),sold:[],history:[],finished:false,category:"all"};
+const $=id=>document.getElementById(id), money=n=>"₹"+n.toFixed(1);
+function log(s){state.history.unshift(s);$("log").innerHTML=state.history.slice(0,25).map(x=>`<div>${x}</div>`).join("")}
+function start(){state.category=$("category").value;let names=[0,1,2].map(i=>$("p"+i).value.trim()||`Player ${i+1}`);state.players=names.map(name=>({name,budget:20,films:[]}));let pool=films.filter(f=>state.category==="mixed"||state.category==="all"||state.category==="actor"&&f.type==="actor"||state.category==="classic"&&f.type==="classic");state.pool=[...pool].sort(()=>Math.random()-.5);state.sold=[];state.history=[];state.finished=false;state.turn=0;state.high=-1;state.bid=0;state.passed=new Set();$("setup").classList.add("hidden");$("results").classList.add("hidden");$("game").classList.remove("hidden");log("Auction opened. Good luck, cinephiles.");nextFilm()}
+function nextFilm(){if(state.players.every(p=>p.films.length>=5)||!state.pool.length){finish();return}state.current=state.pool.shift();state.high=-1;state.bid=0;state.passed=new Set();state.turn=state.sold.length%3;$("next").classList.add("hidden");render();notice(`${state.players[state.turn].name} opens the bidding.`)}
+function render(){let f=state.current;$("round").textContent=String(state.sold.length+1).padStart(2,"0")+" / 15";$("sold").textContent=state.sold.length+" / 15";$("remaining").textContent=state.pool.length+1;$("catpill").textContent=state.category==="all"?"ALL BOLLYWOOD":state.category==="actor"?"ACTOR FILMOGRAPHIES":state.category==="classic"?"BOLLYWOOD CLASSICS":"MIXED AUCTION";$("players").innerHTML=state.players.map((p,i)=>`<div class="player ${i===state.turn&&!state.finished?"active":""}"><h3>${esc(p.name)}</h3><div class="money">${money(p.budget)}</div><small>${p.films.length}/5 films drafted</small><div class="dots">${[0,1,2,3,4].map((_,j)=>`<i class="dot ${j<p.films.length?"filled":""}"></i>`).join("")}</div></div>`).join("");$("movie").innerHTML=`<div class="movie"><div class="poster">${esc(f.title)}<br>${f.year}</div><div><h3>${esc(f.title)}</h3><div class="meta">${f.year} · Directed by ${esc(f.director)}</div><div class="meta">Cast: ${esc(f.cast)}</div><div class="tags"><span class="tag">${f.type==="classic"?"CURATED CLASSIC":"ACTOR FILMOGRAPHY"}</span><span class="tag">Art ${f.art.toFixed(1)}/10</span><span class="tag">Acting ${f.acting.toFixed(1)}/10</span></div><div class="meta">Each film is scored across artistic merit, acting, direction, writing, craft and cultural impact.</div></div></div>`;$("bid").textContent=money(state.bid);$("highbidder").textContent=state.high<0?"— Opening bid":`— ${state.players[state.high].name}`;$("turn").textContent=`Bidding turn: ${state.players[state.turn].name}`;let can=state.players[state.turn].films.length<5&&!state.passed.has(state.turn);$("raise").disabled=!can||state.players[state.turn].budget<state.bid+.5||state.high===state.turn;$("pass").disabled=!can;$("skip").disabled=state.high>=0;$("next").classList.toggle("hidden",!state.pending)}
+function notice(s){$("notice").textContent=s}
+function bid(){let p=state.players[state.turn],next=state.bid+.5;if(p.budget<next){notice("Not enough budget for that bid.");return}state.bid=next;state.high=state.turn;log(`${p.name} bids ${money(next)} on ${state.current.title}.`);advanceTurn()}
+function pass(){let p=state.players[state.turn];state.passed.add(state.turn);log(`${p.name} passes.`);advanceTurn()}
+function advanceTurn(){if(state.high>=0&&state.players.filter((p,i)=>i!==state.high&&p.films.length<5&&!state.passed.has(i)).length===0){award();return}let tries=0;do{state.turn=(state.turn+1)%3;tries++}while((state.passed.has(state.turn)||state.players[state.turn].films.length>=5||state.turn===state.high)&&tries<4);if(tries>=4){if(state.high>=0)award();else closeUnsold();return}render();notice(`${state.players[state.turn].name}, your move.`)}
+function award(){let p=state.players[state.high];p.budget-=state.bid;p.films.push(state.current);state.sold.push({film:state.current,owner:state.high,price:state.bid});log(`${p.name} wins ${state.current.title} for ${money(state.bid)}.`);state.pending=true;render();$("next").classList.remove("hidden");notice(`${p.name} wins the film. Continue when ready.`)}
+function closeUnsold(){log(`${state.current.title} goes unsold.`);state.sold.push({film:state.current,owner:-1,price:0});state.pending=true;render();$("next").classList.remove("hidden");notice("No bids. Film skipped.")}
+function skip(){if(state.high>=0)return;closeUnsold()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function score(f){return f.art*.30+f.acting*.25+f.direction*.15+f.writing*.15+f.craft*.10+f.impact*.05}
+function finish(){state.finished=true;$("game").classList.add("hidden");$("results").classList.remove("hidden");let ranked=state.players.map((p,i)=>({p,i,score:p.films.length?p.films.reduce((s,f)=>s+score(f),0)/p.films.length*10:0})).sort((a,b)=>b.score-a.score);let w=ranked[0];$("winner").innerHTML=`<div class="winner"><div class="crown">♛</div><div class="meta">BEST ARTISTIC COLLECTION</div><strong>${esc(w.p.name)}</strong><div style="font-size:26px;color:var(--mint);font-weight:900">${w.score.toFixed(1)} / 100</div><div class="meta">Highest average artistic score across the drafted films</div></div>`;$("rankings").innerHTML=`<table class="scoretable"><thead><tr><th>RANK</th><th>PLAYER</th><th>FILMS</th><th>AVG. SCORE</th><th>UNSPENT</th></tr></thead><tbody>${ranked.map((r,j)=>`<tr><td>${j===0?"🏆":j+1}</td><td>${esc(r.p.name)}</td><td>${r.p.films.length}/5</td><td><b>${r.score.toFixed(1)}</b></td><td>${money(r.p.budget)}</td></tr>`).join("")}</tbody></table>`;let all=state.players.flatMap((p,i)=>p.films.map(f=>({f,p,i})));let bestFilm=[...all].sort((a,b)=>score(b.f)-score(a.f))[0];let bestActor=[...ranked].sort((a,b)=>avg(a.p.films,"acting")-avg(b.p.films,"acting")).reverse()[0];let bestDirector=[...ranked].sort((a,b)=>avg(a.p.films,"direction")-avg(b.p.films,"direction")).reverse()[0];$("awards").innerHTML=`<h3 style="font:21px Georgia,serif;margin:22px 0 10px">Special awards</h3><div class="cards"><div class="draftcard"><h4>🎬 Best individual film</h4><b>${bestFilm?esc(bestFilm.f.title):"—"}</b><div class="meta">${bestFilm?esc(bestFilm.p.name):""}</div></div><div class="draftcard"><h4>🎭 Best acting collection</h4><b>${esc(bestActor.p.name)}</b><div class="meta">${avg(bestActor.p.films,"acting").toFixed(1)}/10 average acting</div></div><div class="draftcard"><h4>🎥 Best director collection</h4><b>${esc(bestDirector.p.name)}</b><div class="meta">${avg(bestDirector.p.films,"direction").toFixed(1)}/10 average direction</div></div></div><div class="cards" style="margin-top:10px">${state.players.map(p=>`<div class="draftcard"><h4>${esc(p.name)}'s collection</h4><ol>${p.films.map(f=>`<li>${esc(f.title)} (${f.year}) · ${score(f).toFixed(1)}</li>`).join("")||"<li>No films drafted</li>"}</ol></div>`).join("")}</div>`;window.resultText=`BOLLYWOOD DRAFT RESULTS\\n${ranked.map((r,j)=>`${j+1}. ${r.p.name}: ${r.score.toFixed(1)}/100 — ${r.p.films.map(f=>f.title).join(", ")}`).join("\\n")}\\nBest individual film: ${bestFilm?.f.title||"—"}`; }
+function avg(fs,k){return fs.length?fs.reduce((s,f)=>s+f[k],0)/fs.length:0}
+$("start").onclick=start;$("raise").onclick=bid;$("pass").onclick=pass;$("skip").onclick=skip;$("next").onclick=()=>{state.pending=false;nextFilm()};$("restart").onclick=()=>{$("results").classList.add("hidden");$("setup").classList.remove("hidden")};$("share").onclick=()=>{navigator.clipboard?.writeText(window.resultText).then(()=>notice("Results copied." )).catch(()=>alert(window.resultText))};
+</script>
+</body></html>
